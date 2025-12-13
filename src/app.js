@@ -2,6 +2,23 @@ const express = require("express");
 
 const app = express();
 
+const { AdminAuth ,UserAuth}=require("./middlewares/auth.js");
+
+
+app.use("/admin",AdminAuth);
+app.use("/users",UserAuth);
+
+app.get("/admin",(req,res)=>{
+    res.send("hello from admin");
+
+});
+
+app.get("/admin/getalldata",(req,res)=>{
+    console.log("admin data fetched successfully");
+    res.send("hello from admin get all data");
+    res.send({firstName:"Akashay",lastName:"Saini"});
+});
+
 app.get("/users",(req,res)=>{
     res.send({firstname:"Saurabh",lastname:"Raj"});
 });
